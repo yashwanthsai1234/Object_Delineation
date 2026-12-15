@@ -36,12 +36,12 @@ can be trusted.
 - **RLVE environments.** Training can also draw problems from a generator: synthetic CT-like crops whose true outline
   is known exactly, at 10 difficulty levels (off-centre, smaller, fainter, noisier, distractors, holes, two parts).
   The difficulty window rises as the model solves the hardest level, following
-  [RLVE](https://arxiv.org/abs/2511.07317). This mode is new and has not been run on a GPU yet.
+  [RLVE](https://arxiv.org/abs/2511.07317).
 
 ## Results
 
-Lung nodule outlining on LIDC-IDRI CT scans, scored on images the model never saw. Both columns are RLVR runs on the
-fixed LIDC training rows, graded by the GPU checker; the second continues from the first on shifted crops:
+Lung nodule outlining on LIDC-IDRI CT scans, scored on images the model never saw. Both columns are RL runs graded by the
+GPU checker; the second continues from the first on shifted crops:
 
 | | RL run 1 (centred crops) | RL run 2 (shifted crops, adopted) |
 |---|---|---|

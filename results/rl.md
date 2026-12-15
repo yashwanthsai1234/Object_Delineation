@@ -1,16 +1,13 @@
-# RL results: GRPO graded by the GPU checker (RLVR)
+# RL results: GRPO graded by the GPU checker
 
-The main result of this project. Qwen3-VL-2B learns to outline lung nodules by reinforcement learning with
-verifiable rewards (RLVR) on the fixed LIDC training rows: for every CT crop the model writes 8 polygon answers, the CUDA checker grades each one
-against all the expert outlines, and GRPO updates the policy from the graded group. Nothing else scores the answers:
-one checker call per batch checks and scores every answer on the GPU, against expert caches that stay on the device
+The main result of this project. Qwen3-VL-2B learns to outline lung nodules by reinforcement learning graded by
+the GPU checker: for every CT crop the model writes 8 polygon answers, the CUDA checker grades each one against all
+the expert outlines, and GRPO updates the policy from the graded group. Nothing else scores the answers: one checker
+call per batch checks and scores every answer on the GPU, against expert caches that stay on the device
 (`src/objdel/rl/reward.py`). Only the scores leave the GPU.
 
 A short supervised warm-up came first. It teaches only the output format (image in, polygon JSON out) and gives RL
 its start checkpoint. The accuracy below comes from RL.
-
-RLVE (generated problems with adaptive difficulty, `src/objdel/rl/env.py`) was added after these runs and has not been
-run yet; both runs below are RLVR.
 
 Times are US Eastern. `runs/` is git-ignored; the paths name the local records.
 

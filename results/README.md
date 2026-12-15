@@ -4,7 +4,7 @@ The frozen records of what produced the published numbers.
 
 | File | What it records |
 |---|---|
-| [rl.md](rl.md) | **The main result:** RL graded by the GPU checker (RLVR), both runs and the adopted model |
+| [rl.md](rl.md) | **The main result:** RL graded by the GPU checker, both runs and the adopted model |
 | [checker.md](checker.md), `checker/` | The checker (the RL grader) on a GPU box, compared with the CPU build (`tools.checker.eval` writes both) |
 
 - Frozen sections are never edited. A correction is a dated note below them.

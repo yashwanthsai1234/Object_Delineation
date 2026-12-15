@@ -112,6 +112,8 @@ class RlStage(StageBase, TrainerFlags, frozen=True, extra="forbid"):  # train_rl
     heldout_items: int = Field(64, ge=1)
     heldout_every: int = Field(50, ge=1)
     reward: Literal["v4", "v5"] = "v4"
+    rlve_share: float = Field(0, ge=0, le=1)  # RLVE (objdel.rl.env): the share of prompts generated; 0: off
+    rlve_seed: int = 0
     numerics: str | None = None  # a configs.NUMERICS key; None: the B1 control (train_rl checks the name)
     f_check: bool = False  # B2.2 F step 5; neither flag: on under f_check.PRESETS (train_rl resolves it)
     no_f_check: bool = False
@@ -128,6 +130,8 @@ class RlStage(StageBase, TrainerFlags, frozen=True, extra="forbid"):  # train_rl
             raise ValueError("train and steps are required (except with merge_last)")
         if self.steps is not None and self.save_steps > self.steps and self.save_steps != SAVE_STEPS:
             raise ValueError(f"save_steps {self.save_steps} > steps {self.steps} writes no checkpoint (E2.7)")
+        if self.rlve_share and self.runaway_cap:
+            raise ValueError("rlve_share and runaway_cap exclude each other (generated rows have no target length)")
         if self.f_check and self.no_f_check:
             raise ValueError("f_check and no_f_check exclude each other")
         if self.expect_step1 and not self.encode_check:
@@ -295,7 +299,8 @@ TRAINER_ORDER = ("fast_sync", "group_requests", "no_ckpt_layers", "runaway_cap",
                  "prompt_memo", "encoder_once", "gpu_pixels", "allow_cpu_pixels", "compile", "plain")
 FLAG_ORDER = {
     "rl": ("merge_last", "model", "ckpt", "train", "out", "steps", "save_steps", "shared_prefix", "log_by_prompt",
-           "lr", "resume", "reward", "numerics", "f_check", "no_f_check", "b1_adapter", "opsm_start_delta", "grpo",
+           "lr", "resume", "reward", "rlve_share", "rlve_seed", "numerics", "f_check", "no_f_check", "b1_adapter",
+           "opsm_start_delta", "grpo",
            "rows_revision", "rows_manifest_sha256", "budget_usd", "session_start", "rate_usd_per_h", "fixed_usd",
            "heldout", "heldout_items", "heldout_every", *TRAINER_ORDER, "record_batches", "expect_step1",
            "encode_check", "dataset"),

@@ -36,6 +36,8 @@
    "record_batches",
    "resume",
    "reward",
+   "rlve_seed",
+   "rlve_share",
    "rows_manifest_sha256",
    "rows_revision",
    "runaway_cap",

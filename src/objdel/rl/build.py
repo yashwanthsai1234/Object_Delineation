@@ -25,14 +25,15 @@ class Built(NamedTuple):
 
 
 def build_trainer(model: str, ckpt: Path, rows, out: Path, roots: Sequence[Path], steps: int, flags: TrainerFlags, *,
-                  eval_dataset=None, check=None, calls=(), reward=None, record_dir: Path | None = None,
+                  eval_dataset=None, check=None, calls=(), reward=None, record_dir: Path | None = None, env=None,
                   **over) -> Built:
     """FastGRPO (or, with flags.plain, TRL's GRPOTrainer) on ckpt with configs.grpo_config, the model's GRPO sampling
     and the probe LR (configs.rl_lr; flags.lr overrides when set). rows: the training rows; out: the run folder
     (the trainer writes out/trainer); roots: the prepared roots whose caches the reward reads (the held-out view
     first when eval_dataset is given). check(config) runs before the model loads (train_rl's sampler guards); calls:
     more callbacks; reward: the reward spec (objdel.verify.reward.spec.REWARDS; None: reward v4); record_dir: C0's batch
-    folder (train_rl opens it, checked empty, before the load)."""
+    folder (train_rl opens it, checked empty, before the load); env: an objdel.rl.env.RlveRows (RLVE: `rows` is that
+    object, its generated problems' caches feed the reward and the graded prompts move its difficulty)."""
     import torch
     from transformers import AutoModelForImageTextToText, AutoProcessor
     from trl import GRPOTrainer
@@ -57,7 +58,9 @@ def build_trainer(model: str, ckpt: Path, rows, out: Path, roots: Sequence[Path]
         check(cfg)
     net = AutoModelForImageTextToText.from_pretrained(ckpt, **({"dtype": torch.float16} if cfg.fp16 else {}))
     proc = AutoProcessor.from_pretrained(ckpt, **policy_models.processor_kwargs(model))
-    funcs, _ = rl_reward.TRLReward(serve.loader(*roots), policy_models.stop_ids(net, proc), spec=reward).funcs()
+    caches = serve.loader(*roots)
+    funcs, _ = rl_reward.TRLReward(env.caches(caches) if env else caches, policy_models.stop_ids(net, proc),
+                                   spec=reward, observe=env.observe if env else None).funcs()
     cls = GRPOTrainer if flags.plain else rl_trl_adapter.FastGRPO
     win = flags.profile_window  # --profile-window S,E: NVTX steps and the nsys capture window
     calls = [*calls] + ([callbacks.NvtxSteps(tuple(win))] if win else [])

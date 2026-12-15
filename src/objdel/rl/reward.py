@@ -105,10 +105,12 @@ class TRLReward:
     """caches(key) -> {object name: ExpertCache} for one prompt (objdel.verify.store.cache_loader, or
     serve.loader(root) on preloaded caches); stop_ids: the ids TRL treats as the end of a completion
     (`stop_ids(model, processor)`). Each reward call (256 answers) is one CUDA checker call that checks and scores
-    them all; each cache's tables are uploaded to the device the first time it is scored (score_batch)."""
+    them all; each cache's tables are uploaded to the device the first time it is scored (score_batch).
+    observe(prompt keys, per-prompt gated IoU_tc, log_metric): called once per scored call (RLVE: objdel.rl.env)."""
 
-    def __init__(self, caches: Callable[[str], Mapping[str, ExpertCache]], stop_ids: Iterable[int], spec=REWARD_V4):
-        self.caches, self.stop, self.spec = caches, frozenset(stop_ids), spec
+    def __init__(self, caches: Callable[[str], Mapping[str, ExpertCache]], stop_ids: Iterable[int], spec=REWARD_V4,
+                 observe: Callable | None = None):
+        self.caches, self.stop, self.spec, self.observe = caches, frozenset(stop_ids), spec, observe
         self.aggregator = aggregator(spec)
         self.codes: set[str] = set()
         self._last = (None, None)
@@ -165,6 +167,8 @@ class TRLReward:
                 raise ValueError(f"reward term {n} is not finite ({v[i]}) for key {keys[i]}")
         gated = logged_terms(T)  # the GATED terms times legal_gate
         self.by_prompt = gated["iou_tc"].reshape(-1, g).mean(1).tolist()
+        if self.observe is not None:
+            self.observe(keys[::g], self.by_prompt, log_metric)
         out = {n: v.tolist() for n, v in gated.items()}
         out["r_topo"] = topology_reward(T, g, self.spec).tolist()
         adv = advantages_v5(T, g, self.spec) if isinstance(self.spec, RewardV5) else advantages_v4(T)

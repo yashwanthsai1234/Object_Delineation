@@ -383,6 +383,11 @@ def run_rl(a) -> dict:
         check_rows(train["key"], schedule)
     if a.runaway_cap:
         train = with_caps(train, a)
+    env = None
+    if a.rlve_share:  # RLVE: generated problems with adaptive difficulty mixed into the rows (objdel.rl.env)
+        from objdel.rl.env import RlveRows
+
+        env = RlveRows(train, a.rlve_share, seed=a.rlve_seed, dataset=a.dataset)
     heldout = heldout_rows(a.heldout, a.heldout_items, a.dataset) if a.heldout else None
     last, start = last_checkpoint(out)
     if not a.resume and last:
@@ -402,9 +407,10 @@ def run_rl(a) -> dict:
     check = (lambda cfg: check_sampler(cfg, schedule, a.steps)) if schedule is not None else None
     spec = REWARDS[a.reward]
     guard = LocGuard() if a.reward == "v5" else None
-    trainer, proc, lr = build.build_trainer(a.model, Path(a.ckpt), train, out, roots, a.steps, a, eval_dataset=heldout,
-                                      check=check, calls=[c for c in (stop, guard, step1) if c], reward=spec,
-                                      record_dir=a.record_batches, **over)
+    trainer, proc, lr = build.build_trainer(a.model, Path(a.ckpt), train if env is None else env, out, roots, a.steps,
+                                            a, eval_dataset=heldout, check=check,
+                                            calls=[c for c in (stop, guard, step1) if c], reward=spec,
+                                            record_dir=a.record_batches, env=env, **over)
     if a.f_check:
         trainer.add_callback(f_check_callback(a, trainer, train))
     t0 = time.time()
@@ -427,7 +433,10 @@ def run_rl(a) -> dict:
         "loss_scale": policy_models.get(a.model).max_completion / cfg.max_completion_length,  # dr_grpo divides by L
         "reward": {"name": spec.name, "fingerprint": reward_fingerprint(spec), "c_topo": spec.c_topo,
                    "loc_width": getattr(spec, "loc_width", None), "area_gate": getattr(spec, "area_gate", None)},
-        "rows": rows, "train_rows": len(train), "budget_stopped": bool(stop and stop.tripped),
+        "rows": rows, "train_rows": len(train),
+        "rlve": None if env is None else {"share": env.share, "seed": env.seed, "generated": env.count,
+                                          **env.difficulty.state()},
+        "budget_stopped": bool(stop and stop.tripped),
         "loc_guard_stopped": bool(guard and guard.tripped),
         "eval": finite([{"step": h["step"], "eval/iou_tc": h["eval_rewards/iou_tc/mean"],
                          "eval/allmiss_share": h["eval_allmiss_share"]}

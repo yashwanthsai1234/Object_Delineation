@@ -37,6 +37,7 @@ from objdel.policy import models
 from objdel.policy.caches import EncoderCache, ImageMemo, PromptMemo, RopeCache, VisionCache
 from objdel.policy.sampler import G
 from objdel.rl import record, runaway, vllm_requests
+from objdel.rl.env import RlveRows
 from objdel.rl.forward import (
     SEQ_KL_Q,
     SUMMARY,
@@ -589,7 +590,8 @@ class FastGRPO(FastForward, GRPOTrainer):
         if self.args.dataloader_num_workers:
             raise ValueError("OpenOnce keeps the step's stack in the main process: dataloader_num_workers must be 0, "
                              f"not {self.args.dataloader_num_workers}")
-        rows, self.train_dataset = self.train_dataset, OpenOnce(self.train_dataset)
+        rows = self.train_dataset  # RlveRows (objdel.rl.env) already opens each image once and keeps the stack
+        self.train_dataset = rows if isinstance(rows, RlveRows) else OpenOnce(rows)
         try:
             return super().get_train_dataloader()
         finally:

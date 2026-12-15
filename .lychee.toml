@@ -1,0 +1,3 @@
+accept = [200, 429]
+exclude = ["localhost", "huggingface.co/hf-user/"]
+exclude_path = ["docs/research/"]

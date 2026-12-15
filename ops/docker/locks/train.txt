@@ -1,0 +1,395 @@
+accelerate==1.15.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+    #   peft
+    #   trl
+aiohappyeyeballs==2.7.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   aiohttp
+aiohttp==3.14.5
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   fsspec
+aiosignal==1.4.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   aiohttp
+annotated-doc==0.0.5
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   typer
+annotated-types==0.8.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   pydantic
+anyio==4.15.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   httpx2
+attrs==26.1.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   aiohttp
+click==8.5.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   huggingface-hub
+cuda-bindings==13.4.4
+    # via torch
+cuda-pathfinder==1.8.5
+    # via cuda-bindings
+cuda-toolkit==13.0.3.0
+    # via torch
+datasets==5.1.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+    #   trl
+dill==0.4.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   datasets
+    #   multiprocess
+filelock==4.2.2
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   datasets
+    #   huggingface-hub
+    #   torch
+frozenlist==1.8.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   aiohttp
+    #   aiosignal
+fsspec==2026.7.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   datasets
+    #   huggingface-hub
+    #   torch
+h11==0.16.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   httpcore2
+hf-xet==1.7.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   huggingface-hub
+httpcore2==2.13.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   httpx2
+httpx2==2.13.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   huggingface-hub
+huggingface-hub==2.2.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   accelerate
+    #   datasets
+    #   peft
+    #   tokenizers
+    #   transformers
+    #   trl
+idna==3.20
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   anyio
+    #   httpx2
+    #   yarl
+jinja2==3.1.6
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   torch
+    #   trl
+llvmlite==0.50.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   numba
+markdown-it-py==4.2.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   rich
+markupsafe==3.0.4
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   jinja2
+mdurl==0.1.2
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   markdown-it-py
+mpmath==1.3.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   sympy
+multidict==7.1.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   aiohttp
+    #   yarl
+multiprocess==0.70.19
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   datasets
+nanobind==3.1.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   -r build/images/ctx/build.in
+networkx==3.7
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   torch
+numba==0.68.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+numpy==2.5.4
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+    #   accelerate
+    #   datasets
+    #   numba
+    #   opencv-python-headless
+    #   pandas
+    #   peft
+    #   scipy
+    #   torchvision
+    #   transformers
+    #   trl
+nvidia-cublas==13.1.1.3
+    # via
+    #   cuda-toolkit
+    #   nvidia-cudnn-cu13
+    #   nvidia-cusolver
+nvidia-cuda-cupti==13.0.85
+    # via cuda-toolkit
+nvidia-cuda-nvrtc==13.0.88
+    # via
+    #   cuda-toolkit
+    #   nvidia-cublas
+nvidia-cuda-runtime==13.0.96
+    # via cuda-toolkit
+nvidia-cudnn-cu13==9.24.0.43
+    # via torch
+nvidia-cufft==12.0.0.61
+    # via cuda-toolkit
+nvidia-cufile==1.15.1.6
+    # via cuda-toolkit
+nvidia-curand==10.4.0.35
+    # via cuda-toolkit
+nvidia-cusolver==12.0.4.66
+    # via cuda-toolkit
+nvidia-cusparse==12.6.3.3
+    # via
+    #   cuda-toolkit
+    #   nvidia-cusolver
+nvidia-cusparselt-cu13==0.8.1
+    # via torch
+nvidia-nccl-cu13==2.30.7
+    # via torch
+nvidia-nvjitlink==13.4.92
+    # via
+    #   cuda-toolkit
+    #   nvidia-cufft
+    #   nvidia-cusolver
+    #   nvidia-cusparse
+nvidia-nvshmem-cu13==3.4.5
+    # via torch
+nvidia-nvtx==13.0.85
+    # via cuda-toolkit
+opencv-python-headless==5.0.0.93
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+packaging==26.3
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   accelerate
+    #   datasets
+    #   huggingface-hub
+    #   peft
+    #   scikit-build-core
+    #   transformers
+    #   trl
+pandas==3.0.6
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   datasets
+    #   trl
+pathspec==1.1.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   scikit-build-core
+peft==0.21.2
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+pillow==13.0.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+    #   torchvision
+propcache==0.5.4
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   aiohttp
+    #   yarl
+psutil==7.2.2
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   accelerate
+    #   peft
+    #   trl
+pyarrow==26.0.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+    #   datasets
+    #   trl
+pydantic==2.14.3
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+    #   pydantic-settings
+pydantic-core==2.50.4
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   pydantic
+pydantic-settings==2.16.2
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+pygments==2.21.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   rich
+python-dateutil==2.9.0.post0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   pandas
+python-dotenv==1.2.4
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   pydantic-settings
+pyyaml==6.0.3
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+    #   accelerate
+    #   datasets
+    #   huggingface-hub
+    #   peft
+    #   transformers
+    #   trl
+regex==2026.9.29
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   transformers
+rich==15.0.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   typer
+safetensors==0.8.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   accelerate
+    #   peft
+    #   transformers
+scikit-build-core==1.1.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   -r build/images/ctx/build.in
+scipy==1.18.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+setuptools==84.0.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   torch
+shellingham==1.5.4
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   typer
+six==1.17.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   python-dateutil
+sympy==1.14.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   torch
+tokenizers==0.23.3
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   transformers
+torch==2.14.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+    #   accelerate
+    #   peft
+    #   torchvision
+    #   trl
+torchvision==0.29.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+tqdm==4.70.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   datasets
+    #   huggingface-hub
+    #   peft
+    #   transformers
+transformers==5.20.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+    #   peft
+    #   trl
+triton==3.8.0
+    # via torch
+trl==1.17.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   objdel (pyproject.toml)
+truststore==0.10.5
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   httpcore2
+    #   httpx2
+typer==0.27.3
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   transformers
+typing-extensions==4.16.0
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   aiohttp
+    #   aiosignal
+    #   anyio
+    #   httpx2
+    #   huggingface-hub
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-settings
+    #   torch
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   pydantic
+    #   pydantic-settings
+xxhash==4.0.2
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   datasets
+yarl==1.25.1
+    # via
+    #   -c build/images/ctx/mac.txt
+    #   aiohttp

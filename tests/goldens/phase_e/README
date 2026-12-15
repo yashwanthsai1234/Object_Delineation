@@ -1,0 +1,178 @@
+Move-invariance goldens of phase E (tests/experiments/test_move_invariance.py).
+
+Record them on the E0 commit, never on an older tree (phases A-D change rewards, targets and the trainer on purpose):
+
+    .venv/bin/python -I -c "import tests.experiments.test_move_invariance as t; t.record()"
+
+invariance.json            platform independent: goldens 1 (reward value), 2 (target set hash), 5 (chain argv and
+                           vision refs of the live plans) and 6 (resolved GRPOConfig). "fingerprint" (optional, with
+                           the numpy, OpenCV and scipy versions) is compared only when those versions match.
+invariance.<platform>.json goldens 3 (score_batch bits) and 4 (one FastGRPO update), named sys.platform-machine
+                           (darwin-arm64, linux-x86_64, ...). Floats are float.hex strings. A platform without a file
+                           skips. The darwin-arm64 run is the binding gate; the Linux files come from the first green
+                           CI run and the owner commits them.
+host_syncs.json            count of .item()/.cpu()/.tolist()/.numpy() per torch-importing module (test_layers.py).
+tests_import_experiments.json  test files that import `experiments` (the list only shrinks; 0 at E8).
+module_strings_stale.json  dotted objdel names in strings that already point nowhere (the list only shrinks).
+old_names.json             E-G16 baseline: top-level definitions of each old module (OLD_MODULES in test_layers.py).
+                           Re-record after a merge that changes one of them:
+                           .venv/bin/python -I -c "import sys; sys.path.insert(0, '.'); import tests.core.test_layers as t; t.record_old_names()"
+cli_dests.json             U52: per CLI the argparse dest names (train_sft: the RunArgs fields) read on the tree just
+                           before E6.4 replaced the argparse tables with cli_parse, and the dests that leave the stage
+                           (final_eval reads --hash-view, --resummarize and --store before cli_parse; train_sft's
+                           runner-only keys). Recorded once; it cannot be recorded again after E6.4. Comb3 merge of impl2-E0
+                           (2026-11-09): the dests re-read on impl2-comb3 1c4beeb, the merged history's last tree
+                           before E6.4 (train_rl + f_check (negated: --no-f-check), b1_adapter, checks_from_step,
+                           record_batches, expect_step1, encode_check, encoder_once, - lora_sync; g_probe and
+                           select_ckpt - procs; final_eval + adapter).
+plan_argv.json             E6.2: policy.chain(<old plan>, "x") of each plan file a spec replaced, recorded from the
+                           plan files before E6.6 archived them (b1_rows, a3_*, b2_fp16, b3_v5, rl_full, r5_shared on
+                           impl2-E0 fc86269; impl2_gpu_test* and d_gpu_test on impl2-comb2 b4e1483; c_speed* on
+                           impl2-Cc 1180818). Never re-record: the old files are gone (tests/infra/test_chain.py).
+
+Lane merge (impl2, after E0): lanes branched before E0 change these on purpose, so the merged tree re-records only
+what they changed. Golden 1: RewardV4 gains its `name` field (B3.3; the constants are unchanged). Golden 3: score_batch
+gains the `loc` term (B3.2; the other keys keep their bits). Golden 6: reward_weights gains one 0 for the `loc` logger.
+host_syncs: train/gpu_pixels.py (C1, 3 host-buffer and self-check sites). tests_import_experiments: the lanes' new
+test files. module_strings_stale: test_repo_hygiene's forward name objdel.geom.rings (E3a).
+Second lane merge (impl2, 2026-11-09): chain_argv carries the uploaded B1 rows revision and manifest SHA-256 (B1.4
+step 5); host_syncs train/fast.py 20 -> 25 (C4 check_meta and the C2 rope check, both behind flags that default off);
+tests_import_experiments gains the round-2 break-it files and test_gpu_active.py; old_names re-recorded.
+Third lane merge (impl2 0d3acf7, 2026-11-09): host_syncs train/fast.py 25 -> 32 (C4 steps 3-4 host_meta windows and
+the numpy staging copy, C2 steps 2-3 rope routing check) and train/callbacks.py 0 -> 2 (B2.2 OpsmDelta: the masked
+share and the q99.5 delta); tests_import_experiments gains the GPUprep and C lane test files; old_names re-recorded.
+B2 merge (impl2 dad5ec0, 2026-11-09): old_names re-recorded: fast.vllm_engine_kwargs added (B2.2 option F engine
+kwargs); vllm_sync.engine_kwargs and _with_adapter and train_rl.NEEDS_FASTGRPO removed (one option F path).
+Comb merge (impl2-comb = impl2 4d52eb0 + lanes D7, D8, D9, BR2 Xwire/Xdata/Xrl/Xmath, SWEEP, E7; 2026-11-09):
+tests_import_experiments gains the lanes' test files test_gpu_chain.py and test_gpu_sanitize.py (D8),
+test_final_sweep.py (SWEEP) and test_v3_records.py (D7); module_strings_stale gains objdel.surface, the
+made-up module of test_final_sweep's tmp tree (a string the sweep must flag, not a live name); old_names re-recorded:
+final_eval and eval/device gain D7's single-process eval and device EDT names, final_eval loses _pool, and vllm_sync
+drops _with_adapter and engine_kwargs again (the merge had kept the lane side; B2's one option F path stands).
+Comb3 merge (impl2-comb3 = comb + fB, fC, fDA, fClean, fDoc2, Ca, Cb, Cc, DOC, L2b + impl2-E0 dcbd0f4; 2026-11-09):
+host_syncs train/fast.py 32 -> 40 (C3 EncoderCache and its shape guard, C0 --checks-from-step/--record-batches,
+B2.2 vllm_generate_checked), train/f_check.py 0 -> 2 and train/record.py 0 -> 5 (fB --f-check and Cc
+--record-batches, both off unless their flag is given); tests_import_experiments gains test_c_gpu.py,
+test_docs_content.py, test_encoder_once.py, test_f_check.py, test_phase_b_decisions.py and test_record_batches.py;
+old_names re-recorded (train_rl: E6.4 drops _finite and _hex, fB adds f_check_callback and run_report, E6.4
+BudgetFlagError; preflight: train_rl_argv and rl_stages; serve loses the fork pool (D7); fast, callbacks,
+trl_adapter, vllm_sync, vllm_requests, gpu_pixels, nvtx and policy gain the lanes' names).
+Phase E move tool on impl2-emoves2 (from impl2-Emoves-final 7cea44c, staged per sub-move): module_strings_stale gains
+the tool's planted and target names (experiments/phase2/tools/e_moves*.py, tests/test_e_moves.py); each sub-move
+commit below re-records it on its own tree. tests_import_experiments gains test_e_moves.py.
+E3a (impl2-emoves2): module_strings_stale re-recorded: the e_moves_manual targets of later stages and nothing else
+new; geom/engine.py re-exports count as its names (test_layers.top_level_names), so objdel.geom.engine.<name> resolves.
+old_names: unchanged (record_old_names keeps the recorded names of modules the moves removed; test_move_complete checks
+that each has a home).
+E2 (impl2-E2f, on 2db0bcb): old_names re-recorded: the five scripts keep only their CLI names (train_rl: parse, main;
+train_sft: main; select_ckpt: main, judge, topology_only, vision_config, dump, PATHS; g_probe: SEEDS, score, verdict,
+train_log, candidates, probe, main, save); the moved names live in objdel.rl.build, objdel.rl.run, objdel.sft.train,
+objdel.sft.select, objdel.policy.evaluate, objdel.policy.sampler and objdel.core.provenance (CODE, code_hashes).
+Goldens 4 and 6 unchanged (build_trainer resolves the same GRPOConfig and update).
+CLEAN8 (impl2-CLEAN8f, on a0e41f7): old_names re-recorded: train/configs.py loses dtype and param_groups (full
+fine-tuning retired with the 450M model; every model is LoRA). Goldens 1-6 unchanged (no reward, target, chain of a
+live plan or GRPOConfig value changes: CLEAN8 deletes only the 450M key and the full fine-tuning branches).
+E4 step 1 (impl2-E4f, on 2db0bcb, before E3b/E3c/E5): host_syncs gains train/sample.py 1 (HfSampler's generate
+.tolist(), moved from experiments/phase2/hf_sample.py); old_names re-recorded: train/sample.py gains the sampler
+interface (params_for, Sample, Sampler, VllmSampler, HfSampler, build_prompt, main and sample_vllm / hf_sample's
+helpers) and the checkpoint stop_ids, which select_ckpt loses (e_moves.json sends them all to objdel.policy.sampler).
+E4 step 2 move (impl2-E4f): old_names re-recorded: select_ckpt loses SUBSET_SEED, _score, score_items and view_rows,
+final_eval loses METRICS, SELECTION, per_item and summarize (all to objdel.train.evaluate; e_moves.json moves the
+file to objdel.policy.evaluate).
+E4 step 3 (impl2-E4f): invariance.json gains "dropped_flags" {"experiments.phase2.final_eval": ["--train"]}: golden 5
+keeps the E0 argv and test_golden_5 / tests/infra/test_chain.py drop the flag and its value before comparing (like a
+module rename); plan_argv.json is read the same way, and SAME_STAGE loses ("a3_test", 1), now equal string for string.
+cli_dests.json: final_eval's "dropped" gains per_call and train (EvalStage loses both: they only fed the trainer).
+old_names re-recorded: final_eval swaps load_trainer, sample_items and score for load_sampler, scoring, write_scored
+and SAMPLER_LABEL; select_ckpt loses ROOT, VLLM_VENV and vllm_python (the sampler child is objdel.train.sample).
+tests_import_experiments gains policy/test_sampler.py (it checks select_ckpt.sampler_cmd).
+Merge of impl2-E4f into impl2-emoves2 (after impl2-CLEAN8f, which holds E2; 2026-11-10): E2 had already made
+objdel.policy.evaluate, so E4's evaluation module lands there (objdel.train.evaluate is gone; e_moves.json loses its
+files row); E2's objdel.policy.sampler (only the checkpoint stop_ids) is deleted: the one stop_ids is E4's in
+objdel.train.sample, which the E5 split sends to objdel.policy.sampler. old_names re-recorded on the merge tree
+(select_ckpt and train_sft keep E2's CLI names, configs loses CLEAN8's dtype and param_groups);
+tests_import_experiments loses policy/test_sampler.py (it reads sft.select.sampler_cmd now).
+E8.1 (impl2-E8f, infra move): old_names re-recorded: vast/policy.py keeps only the CLI (cmd_*, launch_refusal, rows_pin,
+ROWS_CHECK, FLAG, CLI, main), hf_push.py and hf_pull.py only main; the library names moved to objdel.infra.vast.{offers,
+ledger,remote,chain}, objdel.infra.hf and objdel.infra.bundle (vast/bundle.py, recorded before, keeps its names and
+resolves there). tests_import_experiments: unchanged (tests/infra/test_secrets.py, test_paths.py, test_hf.py import none).
+Merge of impl2-E8f into impl2-emoves2 (after CLEAN8f with E2 and E4f; 2026-11-10): old_names re-recorded on the merge
+tree (E8's CLI-only vast/policy.py, hf_push.py and hf_pull.py; E2's thin train_rl, train_sft, select_ckpt and g_probe;
+E4's train/sample.py and final_eval names; CLEAN8's configs). core.provenance keeps E2's repo_root (an OBJDEL_REPO
+without pyproject.toml is refused) and code_hashes; IMPORT_CHECK is E8's list plus objdel.train.sample (E4).
+Goldens 1-6, host_syncs and tests_import_experiments unchanged by this merge.
+Break-fix round 2 replayed on comb3 (impl2-bfix3b on impl2-comb3 527938a, 2026-11-09): old_names re-recorded: train_sft
+gains S3's module-level Base, Rolling, Trainer, finish, resume_manifest, trainer and validate and loses write_json
+(objdel.io.write_json, X2-6); final_eval loses code_sha and vast/policy loses code_sha_text (objdel.io.code_sha and
+git_sha, X2-3). The other goldens are unchanged.
+Merge of impl2-comb3 (89937ee) into impl2-emoves2 (2026-11-10): comb3's changes land in their moved homes (S3's
+split in objdel.sft.train, LoRA only after CLEAN8; read_json in objdel.sft.select, objdel.rl.run, objdel.infra.hf,
+objdel.infra.vast.ledger and objdel.infra.bundle; git_sha in objdel.core.provenance.code_hashes and vast policy;
+HARD_STOP 21.4 in objdel.infra.vast.ledger; objdel.infra.vast.remote loses code_sha_text). old_names re-recorded on the
+merge tree: final_eval loses code_sha (train_sft and vast/policy were already CLI-only). Goldens 1-6, host_syncs and
+tests_import_experiments unchanged.
+E3b (impl2-emoves2, verify): module_strings_stale re-recorded on its own tree: it gains the tool's planted old names
+that E3b retires (e_moves.py objdel.eval.metrics, e_moves_manual.py objdel.train.serve, test_e_moves.py objdel.reward)
+and loses e_moves_manual's targets that now exist (objdel.policy, rl, sft, verify.reward, verify.store) and
+reward_variants' objdel.reward.annotators (reworded); docstrings that named reward or eval re-exports now name the
+defining module. old_names re-recorded for the split modules that stay: train/dataset.py loses _caches, cache_loader
+and voting, train/rewards.py loses LOGGED, GATED and logged_terms (all in objdel.verify.store and
+objdel.verify.reward.advantages); train/serve.py is gone and keeps its recorded names (test_move_complete finds each
+in objdel.verify.store). Goldens 1-6, host_syncs and tests_import_experiments unchanged.
+E3c (impl2-emoves2, data): the change commit before it gives prepare a required `prompts` (U39); the manifest stores
+the same table, so no golden changes for it. module_strings_stale re-recorded on its own tree: it loses
+e_moves_manual's targets objdel.data.targets and objdel.data.targets.build (they exist now); strings that named the
+dropped targets re-exports name the defining module (objdel.data.targets.build.build_target). old_names re-recorded
+for the split module that stays: train/dataset.py loses _PINS, _BATCH, _prepare, window_record, _jobs and prepare
+(all in objdel.data.prepare). Goldens 1-6, host_syncs and tests_import_experiments unchanged.
+GPU retest fix (impl2-gpufix2, 2026-11-10): old_names re-recorded: preflight gains BUNDLE_DIR, CACHE_SAMPLE, bundle
+and sampled (the DATA upload bundle check). The other goldens are unchanged.
+E5 (impl2-emoves2, policy / rl / sft move commit): host_syncs re-recorded per new file, the total 55 unchanged:
+train/fast.py 40 -> policy/caches.py 24 + rl/forward.py 8 + rl/trl_adapter.py 8; eval/vision.py, train/callbacks.py,
+train/f_check.py, train/gpu_pixels.py, train/record.py and train/sample.py keep their counts under policy/vision.py,
+policy/callbacks.py, rl/f_check.py, policy/gpu_pixels.py, rl/record.py and policy/sampler.py.
+tests_import_experiments: tests/test_train_fast.py -> tests/rl/test_trl_adapter_equivalence.py (git mv; its pure and
+cache tests went to tests/rl/test_forward.py and tests/policy/test_caches.py). invariance.json gains "renamed_paths"
+{tests/test_train_fast.py: tests/rl/test_trl_adapter_equivalence.py}: golden 5 maps a pytest path of a live spec
+through it (later_edits) instead of re-recording the chain argv. module_strings_stale re-recorded on its own tree: it
+loses objdel.policy.rows, objdel.policy.models and objdel.rl.reward (they exist now) and gains the e_moves tools' and
+their tests' planted objdel.train / objdel.eval names (those packages are gone). Goldens 1-6 and old_names unchanged.
+E8.1 finish (impl2-emoves2): old_names re-recorded: experiments/phase2/preflight.py keeps only main (its library
+names live in objdel.infra.preflight; run() is main's body after the flag); vast/policy.py is gone (src/objdel/infra/
+vast/__main__.py holds every recorded name). objdel.io and objdel.hashing became objdel.core.io and
+objdel.core.hashing. Goldens 1-6, host_syncs and tests_import_experiments unchanged.
+E8.2 final_eval (impl2-emoves2): the library body moves to objdel.policy.final_eval (run = main after cli_stage;
+hash_view takes the render-file commits as an argument), the script keeps main and no_model. old_names re-recorded:
+final_eval.py keeps main and no_model (ROOT is gone: repo_root()). host_syncs gains policy/final_eval.py 1 (gate_a's
+bootstrap .tolist(), moved from the script, which the scan did not cover). Goldens 1-6 and tests_import_experiments
+unchanged.
+E8.2 g_probe (impl2-emoves2): the library body moves to objdel.rl.probe (run = main after cli_stage; the CLI passes
+the pre-registered record, experiments.phase2.prereg, as an argument: G_PROBE's steps and items and the g_probe rule,
+which verdict takes). old_names re-recorded: g_probe.py keeps main. host_syncs gains rl/probe.py 3 (probe's three
+.tolist() of the per-item R, moved from the script, which the scan did not cover). Goldens 1-6 and
+tests_import_experiments unchanged.
+E8.2 select_ckpt (impl2-emoves2): the library body moves to objdel.sft.select (run = main after cli_stage, judge,
+topology_only, vision_config, dump, PATHS); the CLI passes the experiment modules prereg (select_rb, entry) and
+baselines (fit_prior, score_prior) as arguments. old_names re-recorded: select_ckpt.py keeps main. train_sft.py was
+already main only. Goldens 1-6, host_syncs and tests_import_experiments unchanged.
+Merge impl2-emoves2 into impl2-final (2026-11-10): the GPU retest fix's DATA upload bundle check (BUNDLE_DIR,
+CACHE_SAMPLE, bundle, sampled, --bundle-dir) moves with the rest of the library into objdel.infra.preflight;
+old_names re-recorded: experiments/phase2/preflight.py keeps only main. The other goldens are unchanged.
+E8.3 (impl2-e8tests, tests mirror the layers): the top-level tests/test_*.py files move by git mv into tests/{geom,
+verify,data,policy,rl,sft,infra,core}/; every test file that imports `experiments` (and test_experiment_scripts.py)
+moves to tests/experiments/, with core/test_move_invariance.py and rl/test_trl_adapter_equivalence.py (record command
+above now names tests.experiments.test_move_invariance). tests_import_experiments re-recorded: [] (0 at E8).
+invariance.json "renamed_paths" gains every moved file {old: new} (test_train_fast.py now maps straight to
+tests/experiments/test_trl_adapter_equivalence.py), so golden 5 and plan_argv.json map the chain's pytest paths
+instead of re-recording. module_strings_stale re-recorded on its own tree: the same 23 tokens, their test files under
+their new paths. Goldens 1-6 values, host_syncs and old_names unchanged by the move.
+Merge impl2-e8tests into impl2-final (2026-11-10): the moved tests carry impl2's edits (test_preflight's upload bundle
+tests, test_vast's watchdog test, test_gpu_chain's post_commit archive ids now at tests/geom/test_cuda_checker.py;
+run_box.sh keeps SEL's post_commit). No golden re-recorded: old_names re-read unchanged, the rest pass as merged.
+I12 audit (impl2-gEb, 2026-11-10): golden 3 is no longer vacuous. HARD in test_move_invariance.py names 28 hard cases
+(empty outline, single-pixel box, all four borders, collinear, bow-tie, duplicate vertices, pinch, spike, overlap,
+holes, two and nested outers, coordinates 1001/-1/float/string, truncated and non-JSON text, 1.5 MB text, 10,000
+vertices, cup outside the disc); they replace the random-box texts of slots 0-5, 8-13, 16-21, 24-29 and 32-35 (the
+random draws still happen, so the other 36 slots keep their recorded bits, checked before the re-record). Only
+invariance.darwin-arm64.json "score_batch" was re-recorded; update_norms is unchanged. The defect union covers 12 of
+the 13 classes: out_of_range cannot come from text (the parser refuses a coordinate outside 0-1000 as "range").

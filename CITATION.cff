@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ObjectDelineation: RLVE for polygon outlines, graded by a certified GPU geometry checker"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/yashwanthsai1234/Object_Delineation"
+authors:
+  - alias: "yashwanthsai1234"

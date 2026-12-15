@@ -1,0 +1,96 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+
+# Data: downloaded, large and licensed separately. Never commit.
+/data
+
+# Build output
+/build/
+/site/
+/.cache/
+.lycheecache
+docs/implementation2.0/kernels/*/build/
+
+# Papers: licence not confirmed, cite by arXiv id
+docs/research/*.pdf
+
+# Run logs
+*.log
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Local AI-assistant settings and build-agent records (kept on the owner's machine, never published)
+CLAUDE.md
+/.claude/
+/docs/implementation2.0/TASK_GRAPH.md
+/docs/implementation2.0/IMPL_LOG.md
+/docs/implementation2.0/impl-log/
+/runs/
+
+# Vast session state (ops/vast): local records, never shipped to a host by sync_up
+/ops/vast/ledger.csv
+/ops/vast/offers/
+/ops/vast/invoices/
+/ops/vast/active_runs.json
+/ops/vast/code_files.txt
+/ops/vast/.lock
+/ops/vast/.pull-*.lock
+
+# Local secrets (objdel.infra.secrets): never committed, never shipped
+/.secrets
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.netrc
+/ops/vast/known_hosts
+/ops/vast/*.launchd.log
+
+# RIGA-derived results stay local: no permission to share RIGA data (repo public, owner 2026-11-06)
+/docs/research/records/phase0/results/medsam_riga.csv
+/docs/research/records/phase0/results/riga/
+/docs/research/records/phase0/results/riga_outlines/
+/docs/research/records/phase0/results/vlm_box/
+/docs/research/records/phase0/results/vlm_polygon/
+/archive/phase1_lab/t_reward/results/h5_items.csv
+/archive/phase1_lab/t_data/riga/out_maxrg_check/
+/archive/phase1_lab/t_data/riga/maxrg_vs_prime.json
+/archive/phase1_lab/t_data/splits/out/riga_images.csv
+/archive/phase1_lab/t_reward/results/advantage_groups.json
+/archive/phase1_lab/t_reward/results/iter3_r5_raw.json
+/archive/phase1_lab/t_stack/results/t[24]_*.json
+
+# Internal working records: plans, reviews, agent notes and retired code stay on the owner's machine.
+# The public repo holds the product (src, cuda, tests, experiment scripts and results) and its user docs.
+/ROADMAP.md
+/archive/
+/docs/plan/
+/docs/research/notes/
+/docs/research/records/**/PLAN*.md
+/docs/implementation2.0/*
+!/docs/implementation2.0/kernels/
+# The old experiments/ tree holds nothing tracked: in a clone made before the move it keeps only local plans, notes
+# and the Vast state, until they are moved by hand (the state to ops/vast)
+/experiments/
+/.import_linter_cache/
+
+# Documentation stays on the owner's machine (owner, 2026-11-11): the docs site, its config and the tests that
+# check it. reference/ holds the records the code reads; assets/ holds the README images.
+/docs/
+/mkdocs.yml
+/tests/docs_check.py
+/tests/infra/test_docs.py
+/tests/infra/test_docs_content.py

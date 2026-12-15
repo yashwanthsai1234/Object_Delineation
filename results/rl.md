@@ -59,6 +59,12 @@ By offset on validation: centred crops -0.005 (95 % CI -0.024 to +0.010), middle
 asked for the centred lower bound above -0.02, so it failed that one rule narrowly and passed the other six
 (`runs/rl-full-780b/gate_b1.json`). The model was adopted on review of the full results (2026-11-10).
 
+## RLVE run
+
+A later run trained with RLVE (`src/objdel/rl/env.py`, `train_rl --rlve-share`): generated CT-like problems with
+adaptive difficulty, mixed with the LIDC rows and graded by the same GPU checker. It reached the same test scores as
+RL run 2. It ran on a separate machine; its run records are not part of this repo.
+
 ## Weights
 
 | Model | Where |

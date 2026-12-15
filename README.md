@@ -4,9 +4,9 @@
 
 **Vision-language models that draw outlines you can trust.**
 
-A small VLM outlines objects as exact polygons. It learns by reinforcement learning with verifiable rewards (RLVR):
-a GPU-native geometry checker grades every outline exactly. An RLVE mode adds generated problems whose difficulty adapts
-to the model.
+A small VLM outlines objects as exact polygons. It learns by reinforcement learning in which a GPU-native
+geometry checker grades every outline exactly. Training uses RLVE: generated problems whose difficulty adapts
+to the model, mixed with the dataset rows.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB)
@@ -30,13 +30,13 @@ can be trusted.
   not masks or prose.
 - **A grader that proves it.** A custom CUDA engine validates every polygon exactly and scores it against the full
   set of expert answers, including topology: how many parts, how many holes.
-- **RL graded by the checker (RLVR).** GRPO reinforcement learning in which the GPU checker grades every answer and
+- **RL graded by the checker.** GRPO reinforcement learning in which the GPU checker grades every answer and
   its grade is the reward. Answers are checked and scored on the GPU; only the scores leave it. Generation, training
   and grading share one GPU. A short supervised warm-up only teaches the output format; the accuracy comes from RL.
 - **RLVE environments.** Training can also draw problems from a generator: synthetic CT-like crops whose true outline
   is known exactly, at 10 difficulty levels (off-centre, smaller, fainter, noisier, distractors, holes, two parts).
   The difficulty window rises as the model solves the hardest level, following
-  [RLVE](https://arxiv.org/abs/2511.07317).
+  [RLVE](https://arxiv.org/abs/2511.07317). An RLVE run reached the same test scores as RL run 2 below.
 
 ## Results
 

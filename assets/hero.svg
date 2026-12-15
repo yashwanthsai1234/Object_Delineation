@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="An image goes into a vision-language model, which writes a polygon outline; the GPU checker grades it and RLVE trains the model on that reward.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="An image goes into a vision-language model, which writes a polygon outline; the GPU checker grades it and reinforcement learning trains the model on that reward.">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa7b8"/></marker>
     <radialGradient id="ct" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#5b6675"/><stop offset="1" stop-color="#262d38"/></radialGradient>
@@ -21,7 +21,7 @@
   <text x="375" y="140" text-anchor="middle" class="h">VLM</text>
   <text x="375" y="162" text-anchor="middle" class="t">Qwen3-VL-2B</text>
   <text x="375" y="182" text-anchor="middle" class="t">+ LoRA</text>
-  <text x="375" y="204" text-anchor="middle" class="m">RLVE (GRPO)</text>
+  <text x="375" y="204" text-anchor="middle" class="m">RL (GRPO)</text>
   <text x="375" y="291" text-anchor="middle" class="t">writes polygon JSON</text>
   <!-- outline -->
   <path d="M455 160H526" stroke="#9aa7b8" stroke-width="2" marker-end="url(#a)"/>
@@ -41,5 +41,5 @@
   <text x="815" y="291" text-anchor="middle" class="t">the grader</text>
   <!-- loop -->
   <path d="M815 96V58H375V96" fill="none" stroke="#f5a524" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
-  <text x="595" y="74" text-anchor="middle" font-size="13" fill="#f5a524" style="fill:#f5a524">RLVE: the checker grades every answer; the reward updates the policy</text>
+  <text x="595" y="74" text-anchor="middle" font-size="13" fill="#f5a524" style="fill:#f5a524">the GPU checker grades every answer; the reward updates the policy</text>
 </svg>

@@ -1,13 +1,16 @@
-# RLVE results: GRPO graded by the GPU checker
+# RL results: GRPO graded by the GPU checker (RLVR)
 
-The main result of this project. Qwen3-VL-2B learns to outline lung nodules by reinforcement learning against a
-verifiable environment (RLVE): for every CT crop the model writes 8 polygon answers, the CUDA checker grades each one
+The main result of this project. Qwen3-VL-2B learns to outline lung nodules by reinforcement learning with
+verifiable rewards (RLVR) on the fixed LIDC training rows: for every CT crop the model writes 8 polygon answers, the CUDA checker grades each one
 against all the expert outlines, and GRPO updates the policy from the graded group. Nothing else scores the answers:
 one checker call per batch checks and scores every answer on the GPU, against expert caches that stay on the device
 (`src/objdel/rl/reward.py`). Only the scores leave the GPU.
 
-A short supervised warm-up came first. It teaches only the output format (image in, polygon JSON out) and gives RLVE
-its start checkpoint. The accuracy below comes from RLVE.
+A short supervised warm-up came first. It teaches only the output format (image in, polygon JSON out) and gives RL
+its start checkpoint. The accuracy below comes from RL.
+
+RLVE (generated problems with adaptive difficulty, `src/objdel/rl/env.py`) was added after these runs and has not been
+run yet; both runs below are RLVR.
 
 Times are US Eastern. `runs/` is git-ignored; the paths name the local records.
 
@@ -20,7 +23,7 @@ Times are US Eastern. `runs/` is git-ignored; the paths name the local records.
 | Speed | 7.74 M polygons per second (16 vertices, batch 1,024, RTX 5090), 141x the first CUDA build | performance run of 2026-11-06 (`runs/p1/`) |
 | Reward terms | format, legality, IoU, topology; an illegal answer earns no geometric credit | `src/objdel/rl/reward.py` |
 
-## RLVE run 1: centred crops (2026-11-07 to 11-08)
+## RL run 1: centred crops (2026-11-07 to 11-08)
 
 - One rented RTX 5090. 770 steps (3 epochs), about 27.5 s per step.
 - Start: the format warm-up checkpoint. Training rows: crops centred on the nodule.
@@ -32,7 +35,7 @@ Times are US Eastern. `runs/` is git-ignored; the paths name the local records.
 - What limited it: the training crops were centred (median offset 0.018 of the crop side), but 70 % of the validation
   and test nodules sit more than 0.2 off centre. On off-centre validation crops the run missed the nodule in 21.4 % of answers.
 
-## RLVE run 2: shifted crops, the adopted model (2026-11-10)
+## RL run 2: shifted crops, the adopted model (2026-11-10)
 
 - Spec `specs/b1_rows.yaml`. One rented RTX 5090. It continued from run 1's weights on 24,960 training rows
   built from shifted crops (HF rows `lidc-train-b1-780`). 780 steps in 2 h 17 min (about 10.5 s per step, with the
@@ -42,7 +45,7 @@ Times are US Eastern. `runs/` is git-ignored; the paths name the local records.
 
 Both runs scored on the same frozen views, 8 answers per crop, seed 11, graded by the GPU checker:
 
-| View (crops) | Metric | RLVE run 1 | RLVE run 2 (adopted) |
+| View (crops) | Metric | RL run 1 | RL run 2 (adopted) |
 |---|---|---|---|
 | Test, shifted (2,200) | IoU | 0.645 | **0.735** (patient-level 95 % CI 0.719 to 0.751) |
 | | Boundary F-score | 0.816 | **0.902** |
@@ -63,8 +66,8 @@ asked for the centred lower bound above -0.02, so it failed that one rule narrow
 
 | Model | Where |
 |---|---|
-| RLVE run 2 (adopted) | HF `hf-user/objdel-sft`, revisions `b1-rows` and `main` |
-| RLVE run 1 | retired; its eval records stay in `runs/` |
+| RL run 2 (adopted) | HF `hf-user/objdel-sft`, revisions `b1-rows` and `main` |
+| RL run 1 | retired; its eval records stay in `runs/` |
 
 The gallery in the README (`assets/rl_gallery.png`) shows both runs on the same off-centre validation crops, drawn
 from the saved answers in `runs/rl-full-780b/eval_a3_val_edge` and `eval_b1_val_edge`.

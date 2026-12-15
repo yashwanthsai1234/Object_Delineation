@@ -1,7 +1,7 @@
 [project]
 name = "objdel"
 version = "0.1.0"
-description = "Certified GPU geometry checker for masks and polygons, the grader for RLVE training of a vision-language model"
+description = "Certified GPU geometry checker for masks and polygons, the grader for RL training (RLVR and RLVE) of a vision-language model"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
